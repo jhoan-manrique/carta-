@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta de Amor</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Cursive', sans-serif;
+      background: linear-gradient(to bottom right, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+
+    .carta {
+      width: 60%;
+      margin: 100px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+
+    .carta h1 {
+      color: #e63946;
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+
+    .carta p {
+      font-size: 1.2em;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    .boton {
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #e63946;
+      color: #3209e9;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1em;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .boton:hover {
+      background: #d62828;
+      transform: scale(1.1);
+    }
+
+    .mensaje {
+      margin-top: 20px;
+      font-size: 1.3em;
+      color: #e63946;
+      display: none;
+      animation: aparecer 1s ease forwards;
+    }
+
+    @keyframes aparecer {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* corazones flotando */
+    .corazon {
+      position: absolute;
+      width: 40px;   /* más grandes */
+      height: 40px;
+      background: red;
+      transform: rotate(45deg);
+      animation: flotar 5s linear infinite;
+    }
+
+    .corazon::before,
+    .corazon::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      background: red;
+      border-radius: 50%;
+    }
+
+    .corazon::before {
+      top: -20px;
+      left: 0;
+    }
+
+    .corazon::after {
+      left: 20px;
+      top: 0;
+    }
+
+    @keyframes flotar {
+      0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+      100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="carta">
+    <h1>Ricitos ❤️</h1>
+    <p>
+      Esta carta es un reflejo de lo que siento por ti.<br>
+      <br>
+      Eres mi alegría y mi razón de sonreír.
+    </p>
+    <button class="boton" onclick="mostrarMensaje()">si me odias pulsalo  💌</button>
+    <div id="mensaje" class="mensaje">Feliz san valentin amor, perdon por dañarte el dia no es mi intencion 
+        somos de diferentes partes y no se como eres con los demas pero siempre haz sido honesta conmigo 
+        y eso lo valoro mucho por eso fue que me fije en ti, luego me fui enamorando poco a poco 
+        siempre te deseo lo mejor amor y de verdad quiero estar a tu lado por el resto de mi vida 
+        y se que juntos aprenderemos y creceremos juntos y vamos a tener historias que contar a nuestros 
+        hijos. TE AMOOOOOO con todo mi corazon y no hagas caso a lo que digan los demas nosotros 
+        no somos ellos si digo te amo lo digo de verdad 🌹❤️</div>
+  </div>
+
+  <script>
+    function mostrarMensaje() {
+      document.getElementById("mensaje").style.display = "block";
+    }
+
+    // Generar muchos corazones automáticamente
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.style.left = Math.random() * 100 + "%"; // posición aleatoria
+      corazon.style.bottom = "0";
+      corazon.style.animationDuration = (5 + Math.random() * 10) + "s"; // velocidad aleatoria
+      corazon.style.background = ["red"][Math.floor(Math.random()*3)]; // colores variados
+      document.body.appendChild(corazon);
+
+      // eliminar después de que termine la animación
+      setTimeout(() => {
+        corazon.remove();
+      }, 8000);
+    }
+
+    // Crear corazones constantemente
+    setInterval(crearCorazon, 300); // cada 0.3 segundos aparece uno nuevo
+  </script>
+</body>
+</html>
